@@ -1,0 +1,1 @@
+<div class="col-auto"><h2 class="my-0">所在地・沿線</h2></div> <div class="small text-dark col-auto">お探しの物件の、所在地もしくは沿線駅を指定してください。</div>
