@@ -4,7 +4,7 @@ REINS 数据爬取
 完整流程：
   1. 登录 REINS
   2. 进入売買物件検索
-  3. 填写搜索条件（東京都 新宿区・文京区・渋谷区、売マンション、在庫、所有権のみ、価格5000万円〜25000万円、専有面積45㎡以上、当日）
+  3. 填写搜索条件（東京都 世田谷区 全域、売マンション、在庫、所有権のみ、価格5000万円〜25000万円、専有面積45㎡以上、当日）
   4. 执行搜索
   5. 翻页抓取数据 + 获取詳細信息（バルコニー方向 + 地上階層）
   6. 计算築年数（当前年份 - 建築年份）
@@ -265,7 +265,7 @@ def login_search_export():
         page.locator('label:has-text("所有権のみ")').first.click()
         page.wait_for_timeout(300)
 
-        # 所在地1: 東京都 新宿区
+        # 所在地1: 東京都 世田谷区 全域
         todofuken_inputs = page.locator('span:has-text("都道府県名")')
         shozaichi1_inputs = page.locator('span:has-text("所在地名１")')
 
@@ -275,30 +275,8 @@ def login_search_export():
         page.wait_for_timeout(500)
 
         shozaichi1_inputs.nth(0).locator('../..').locator('input.p-textbox-input').first.click()
-        shozaichi1_inputs.nth(0).locator('../..').locator('input.p-textbox-input').first.fill('新宿区')
+        shozaichi1_inputs.nth(0).locator('../..').locator('input.p-textbox-input').first.fill('世田谷区')
         shozaichi1_inputs.nth(0).locator('../..').locator('input.p-textbox-input').first.dispatch_event('change')
-        page.wait_for_timeout(500)
-
-        # 所在地2: 東京都 文京区
-        todofuken_inputs.nth(1).locator('../..').locator('input.p-textbox-input').first.click()
-        todofuken_inputs.nth(1).locator('../..').locator('input.p-textbox-input').first.fill('東京都')
-        todofuken_inputs.nth(1).locator('../..').locator('input.p-textbox-input').first.dispatch_event('change')
-        page.wait_for_timeout(500)
-
-        shozaichi1_inputs.nth(1).locator('../..').locator('input.p-textbox-input').first.click()
-        shozaichi1_inputs.nth(1).locator('../..').locator('input.p-textbox-input').first.fill('文京区')
-        shozaichi1_inputs.nth(1).locator('../..').locator('input.p-textbox-input').first.dispatch_event('change')
-        page.wait_for_timeout(500)
-
-        # 所在地3: 東京都 渋谷区
-        todofuken_inputs.nth(2).locator('../..').locator('input.p-textbox-input').first.click()
-        todofuken_inputs.nth(2).locator('../..').locator('input.p-textbox-input').first.fill('東京都')
-        todofuken_inputs.nth(2).locator('../..').locator('input.p-textbox-input').first.dispatch_event('change')
-        page.wait_for_timeout(500)
-
-        shozaichi1_inputs.nth(2).locator('../..').locator('input.p-textbox-input').first.click()
-        shozaichi1_inputs.nth(2).locator('../..').locator('input.p-textbox-input').first.fill('渋谷区')
-        shozaichi1_inputs.nth(2).locator('../..').locator('input.p-textbox-input').first.dispatch_event('change')
         page.wait_for_timeout(500)
 
         # 価格 5000万円〜25000万円
